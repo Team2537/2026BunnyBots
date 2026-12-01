@@ -82,23 +82,24 @@ public class Arm extends SubsystemBase {
   }
 
   public Command setPositionCommand(Angle position) {
-    return Commands.runEnd(() -> setPosition(position), () -> stop(), this);
+    return Commands.runEnd(() -> setPosition(position), () -> stopPivot(), this);
   }
 
-  public Command scoreL1Command() {
-    return setPositionCommand(ArmConstants.L1_ANGLE);
+  public Command moveToL1Command() {
+    return setPositionCommand(ArmConstants.L1_ANGLE).withName("ArmMoveToL1");
   }
 
-  public Command scoreL2Command() {
-    return setPositionCommand(ArmConstants.L2_ANGLE);
+  public Command moveToL2Command() {
+    return setPositionCommand(ArmConstants.L2_ANGLE).withName("ArmMoveToL2");
   }
 
-  public Command scoreL3Command() {
-    return setPositionCommand(ArmConstants.L3_ANGLE);
+  public Command moveToL3Command() {
+    return setPositionCommand(ArmConstants.L3_ANGLE).withName("ArmMoveToL3");
   }
 
-  public Command scoreOvenCommand() {
-    return setPositionCommand(ArmConstants.OVEN_ANGLE);
+  // Moves the arm to the oven scoring position
+  public Command moveToOvenCommand() {
+    return setPositionCommand(ArmConstants.OVEN_ANGLE).withName("ArmMoveToOven");
   }
 
   public Command manualPivotCommand(DoubleSupplier joystickInput) {
@@ -107,25 +108,20 @@ public class Arm extends SubsystemBase {
   }
 
   // Runs the grabber while the command is active.
-  public void grabGamePieceCommand() {
-    // return a command that runs the grabber while the command is active and stops the grabber when
-    // the command ends, set name to "ArmGrabGamePiece"
+  public Command grabGamePieceCommand() {
+    return runEnd(this::grabGamePiece, this::stopGrabber).withName("ArmGrabGamePiece");
   }
 
   // Releases the game piece while the command is active.
-  public void releaseGamePieceCommand() {
-    // return a command that releases the game piece while the command is active and stops the
-    // grabber when the command ends, set name to "ArmReleaseGamePiece"
+  public Command releaseGamePieceCommand() {
+    return runEnd(this::releaseGamePiece, this::stopGrabber).withName("ArmReleaseGamePiece");
   }
 
-  // Applies the grabber holding voltage.
-  public void holdGamePieceCommand() {
-    // return a command that applies the grabber holding voltage while the command is active, set
-    // name to "ArmHoldGamePiece"
-
+  public Command holdGamePieceCommand() {
+    return runOnce(this::holdGamePiece).withName("ArmHoldGamePiece");
   }
 
   public Command stopCommand() {
-    return Commands.runOnce(() -> io.stopArm(), this).withName("ArmStop");
+    return runOnce(this::stop).withName("ArmStop");
   }
 }

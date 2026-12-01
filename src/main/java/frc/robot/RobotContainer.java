@@ -39,7 +39,6 @@ import org.littletonrobotics.junction.networktables.LoggedDashboardChooser;
 public class RobotContainer {
   // Subsystems
   private final Drive drive;
-
   private final Arm arm;
 
   // Controller
@@ -169,12 +168,23 @@ public class RobotContainer {
                             new Pose2d(drive.getPose().getTranslation(), Rotation2d.kZero)),
                     drive)
                 .ignoringDisable(true));
-    // move arm to highest level
-    controller.povUp().whileTrue(arm.scoreL3Command());
 
-    controller.povLeft().whileTrue(arm.scoreL2Command());
+    // arm controller bindings (WIP)
+    // to do: confirm bindings with driver for driver preference
+    arm.setDefaultCommand(arm.holdGamePieceCommand());
 
-    controller.povDown().whileTrue(arm.scoreL1Command());
+    controller.leftTrigger().whileTrue(arm.manualPivotCommand(() -> 0.5));
+    controller.rightTrigger().whileTrue(arm.manualPivotCommand(() -> -0.5));
+
+    controller.povUp().onTrue(arm.moveToL3Command());
+    controller.povLeft().onTrue(arm.moveToL2Command());
+    controller.povDown().onTrue(arm.moveToL1Command());
+    controller.povRight().onTrue(arm.moveToOvenCommand());
+
+    controller.leftBumper().whileTrue(arm.grabGamePieceCommand());
+    controller.rightBumper().whileTrue(arm.releaseGamePieceCommand());
+    // have toggable manual vs sequenced command controls.
+    // have one button to intake, one button to release, hold should be default command
   }
 
   /**
