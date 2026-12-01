@@ -216,7 +216,7 @@ public class ArmIOSim implements ArmIO {
   }
 
   @Override
-  public void setSpeed(double speed) {
+  public void setPivotSpeed(double speed) {
     // create a double volts and set it to the speed clamped between -1.0 and 1.0 multiplied by the
     // max volts constant
     // set the left and right pivot requested volts to the volts variable

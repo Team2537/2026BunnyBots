@@ -195,7 +195,7 @@ public class ArmIOReal implements ArmIO {
   }
 
   @Override
-  public void setSpeed(double speed) {
+  public void setPivotSpeed(double speed) {
 
     // create doubles for clampedSpeed (between -1 and 1) and voltage, assume 12V is max voltage
     double clampedSpeed = MathUtil.clamp(speed, -1, 1);
