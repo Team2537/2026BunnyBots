@@ -16,6 +16,7 @@ import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine;
+import frc.robot.commands.ArmCommands;
 import frc.robot.commands.DriveCommands;
 import frc.robot.generated.TunerConstants;
 import frc.robot.subsystems.arm.Arm;
@@ -37,14 +38,13 @@ import org.littletonrobotics.junction.networktables.LoggedDashboardChooser;
  * subsystems, commands, and button mappings) should be declared here.
  */
 public class RobotContainer {
-  // Subsystems
   private final Drive drive;
   private final Arm arm;
 
-  // Controller
+  private final ArmCommands armCommands;
+
   private final CommandXboxController controller = new CommandXboxController(0);
 
-  // Dashboard inputs
   private final LoggedDashboardChooser<Command> autoChooser;
 
   /** The container for the robot. Contains subsystems, OI devices, and commands. */
@@ -62,6 +62,7 @@ public class RobotContainer {
                 new ModuleIOTalonFX(TunerConstants.BackLeft),
                 new ModuleIOTalonFX(TunerConstants.BackRight));
         arm = new Arm(new ArmIOReal());
+        armCommands = new ArmCommands(arm);
 
         // The ModuleIOTalonFXS implementation provides an example implementation for
         // TalonFXS controller connected to a CANdi with a PWM encoder. The
@@ -92,6 +93,7 @@ public class RobotContainer {
                 new ModuleIOSim(TunerConstants.BackLeft),
                 new ModuleIOSim(TunerConstants.BackRight));
         arm = new Arm(new ArmIOSim());
+        armCommands = new ArmCommands(arm);
         break;
 
       default:
@@ -104,6 +106,7 @@ public class RobotContainer {
                 new ModuleIO() {},
                 new ModuleIO() {});
         arm = new Arm(new ArmIO() {});
+        armCommands = new ArmCommands(arm);
         break;
     }
 
@@ -171,18 +174,18 @@ public class RobotContainer {
 
     // arm controller bindings (WIP)
     // to do: confirm bindings with driver for driver preference
-    arm.setDefaultCommand(arm.holdGamePieceCommand());
+    arm.setDefaultCommand(armCommands.holdGamePieceCommand());
 
-    controller.leftTrigger().whileTrue(arm.manualPivotCommand(() -> 0.5));
-    controller.rightTrigger().whileTrue(arm.manualPivotCommand(() -> -0.5));
+    controller.leftTrigger().whileTrue(armCommands.manualPivotCommand(() -> 0.5));
+    controller.rightTrigger().whileTrue(armCommands.manualPivotCommand(() -> -0.5));
 
-    controller.povUp().onTrue(arm.moveToL3Command());
-    controller.povLeft().onTrue(arm.moveToL2Command());
-    controller.povDown().onTrue(arm.moveToL1Command());
-    controller.povRight().onTrue(arm.moveToOvenCommand());
+    controller.povUp().onTrue(armCommands.moveToL3Command());
+    controller.povLeft().onTrue(armCommands.moveToL2Command());
+    controller.povDown().onTrue(armCommands.moveToL1Command());
+    controller.povRight().onTrue(armCommands.moveToOvenCommand());
 
-    controller.leftBumper().whileTrue(arm.grabGamePieceCommand());
-    controller.rightBumper().whileTrue(arm.releaseGamePieceCommand());
+    controller.leftBumper().whileTrue(armCommands.grabGamePieceCommand());
+    controller.rightBumper().whileTrue(armCommands.releaseGamePieceCommand());
     // have toggable manual vs sequenced command controls.
     // have one button to intake, one button to release, hold should be default command
   }
