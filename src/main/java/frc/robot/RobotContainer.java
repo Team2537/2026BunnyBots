@@ -20,8 +20,8 @@ import frc.robot.commands.DriveCommands;
 import frc.robot.generated.TunerConstants;
 import frc.robot.subsystems.arm.Arm;
 import frc.robot.subsystems.arm.ArmIO;
+import frc.robot.subsystems.arm.ArmIOCtreSim;
 import frc.robot.subsystems.arm.ArmIOReal;
-import frc.robot.subsystems.arm.ArmIOSim;
 import frc.robot.subsystems.drive.Drive;
 import frc.robot.subsystems.drive.GyroIO;
 import frc.robot.subsystems.drive.GyroIOPigeon2;
@@ -91,7 +91,7 @@ public class RobotContainer {
                 new ModuleIOSim(TunerConstants.FrontRight),
                 new ModuleIOSim(TunerConstants.BackLeft),
                 new ModuleIOSim(TunerConstants.BackRight));
-        arm = new Arm(new ArmIOSim());
+        arm = new Arm(new ArmIOCtreSim());
         break;
 
       default:
@@ -176,10 +176,10 @@ public class RobotContainer {
     controller.leftTrigger().whileTrue(arm.manualPivotCommand(() -> 0.5));
     controller.rightTrigger().whileTrue(arm.manualPivotCommand(() -> -0.5));
 
-    controller.povUp().onTrue(arm.moveToL3Command());
-    controller.povLeft().onTrue(arm.moveToL2Command());
-    controller.povDown().onTrue(arm.moveToL1Command());
-    controller.povRight().onTrue(arm.moveToOvenCommand());
+    controller.povUp().whileTrue(arm.moveToL3Command());
+    controller.povLeft().whileTrue(arm.moveToL2Command());
+    controller.povDown().whileTrue(arm.moveToL1Command());
+    controller.povRight().whileTrue(arm.moveToOvenCommand());
 
     controller.leftBumper().whileTrue(arm.grabGamePieceCommand());
     controller.rightBumper().whileTrue(arm.releaseGamePieceCommand());
