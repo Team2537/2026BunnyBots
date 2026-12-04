@@ -30,7 +30,7 @@ public final class ArmConstants {
   public static final double PIVOT_KG = 0.0;
   // These exist so we can keep the PID values to zero on the real robot before we know it's safe.
   // We can set them equal to each other after that.
-  public static final double PIVOT_SIM_KP = 10.0; // = PIVOT_KP;
+  public static final double PIVOT_SIM_KP = 2.0; // = PIVOT_KP;
   public static final double PIVOT_SIM_KI = 0.0; // = PIVOT_KI;
   public static final double PIVOT_SIM_KD = 5.0; // = PIVOT_KD;
   public static final double PIVOT_SIM_KG = 0.5; // = PIVOT_KG;
@@ -39,7 +39,7 @@ public final class ArmConstants {
   public static final double PIVOT_ACCELERATION = 0.0;
   // These exist so we can keep the values to zero on the real robot before we know it's safe.
   // We can set them equal to each other after that.
-  public static final double PIVOT_SIM_CRUISE_VELOCITY = 10.0; // = PIVOT_CRUISE_VELOCITY;
+  public static final double PIVOT_SIM_CRUISE_VELOCITY = 5.0; // = PIVOT_CRUISE_VELOCITY;
   public static final double PIVOT_SIM_ACCELERATION = 5.0; // = PIVOT_ACCELERATION;
 
   public static final double PIVOT_STATOR_CURRENT_LIMIT_AMPS = 40.0;
