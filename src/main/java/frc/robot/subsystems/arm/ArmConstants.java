@@ -44,6 +44,12 @@ public final class ArmConstants {
   public static final double GRABBER_GEAR_RATIO = 12 / 20;
   public static final double GRABBER_MOMENT_OF_INERTIA = 0.01; // kg*m^2
 
+  // Initial CAD-scale limits, in mechanism rotations. Confirm against the real arm before tuning.
+  public static final Angle MAX_ANGLE = Rotations.of(0.50);
+  public static final Angle MIN_ANGLE = Rotations.of(0.0);
+  public static final Angle MAX_ANGLE_SAFE = MAX_ANGLE.minus(Rotations.of(0.01));
+  public static final Angle MIN_ANGLE_SAFE = MIN_ANGLE.plus(Rotations.of(0.01));
+
   public static final Angle L1_ANGLE = Rotations.of(0.10);
   public static final Angle L2_ANGLE = Rotations.of(0.20);
   public static final Angle L3_ANGLE = Rotations.of(0.30);
