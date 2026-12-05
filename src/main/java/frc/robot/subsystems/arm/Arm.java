@@ -2,7 +2,6 @@ package frc.robot.subsystems.arm;
 
 import static edu.wpi.first.units.Units.Rotations;
 
-import edu.wpi.first.math.MathUtil;
 import edu.wpi.first.units.measure.Angle;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
@@ -30,11 +29,11 @@ public class Arm extends SubsystemBase {
   }
 
   public void setPosition(Angle position) {
-    io.setPosition(position);
+    io.setPosition(ArmSafety.clampTarget(position));
   }
 
   public void setSpeed(double speed) {
-    io.setPivotSpeed(MathUtil.clamp(speed, -1.0, 1.0));
+    io.setPivotSpeed(ArmSafety.limitManualSpeed(speed, getPivotPosition()));
   }
 
   public void stopPivot() {
