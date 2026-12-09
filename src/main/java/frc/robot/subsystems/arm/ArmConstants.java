@@ -59,4 +59,10 @@ public final class ArmConstants {
   public static final Angle L2_ANGLE = Degrees.of(20.0);
   public static final Angle L3_ANGLE = Degrees.of(60.0);
   public static final Angle OVEN_ANGLE = Degrees.of(-30.0);
+
+  // Angle limits
+  public static final Angle MAX_ANGLE = Degrees.of(80);
+  public static final Angle MIN_ANGLE = Degrees.of(-10);
+  public static final Angle MAX_ANGLE_SAFE = MAX_ANGLE.minus(Degrees.of(2));
+  public static final Angle MIN_ANGLE_SAFE = MIN_ANGLE.plus(Degrees.of(2));
 }

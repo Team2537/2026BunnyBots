@@ -30,10 +30,22 @@ public class Arm extends SubsystemBase {
   }
 
   public void setPosition(Angle position) {
+    if (position.lt(ArmConstants.MIN_ANGLE_SAFE)) {
+      position = ArmConstants.MIN_ANGLE_SAFE;
+    }
+    if (position.gt(ArmConstants.MAX_ANGLE_SAFE)) {
+      position = ArmConstants.MAX_ANGLE_SAFE;
+    }
     io.setPosition(position);
   }
 
   public void setSpeed(double speed) {
+    if (speed > 0 && getPivotPosition().gte(ArmConstants.MAX_ANGLE_SAFE)) {
+      speed = 0;
+    }
+    if (speed < 0 && getPivotPosition().lte(ArmConstants.MIN_ANGLE_SAFE)) {
+      speed = 0;
+    }
     io.setPivotSpeed(MathUtil.clamp(speed, -1.0, 1.0));
   }
 
@@ -49,8 +61,8 @@ public class Arm extends SubsystemBase {
     return inputs.rightPivotPosition;
   }
 
-  public double getPivotPosition() {
-    return (inputs.leftPivotPosition + inputs.rightPivotPosition) / 2.0;
+  public Angle getPivotPosition() {
+    return Rotations.of((inputs.leftPivotPosition + inputs.rightPivotPosition) / 2.0);
   }
 
   public boolean isAtPosition(Angle position) {
@@ -107,7 +119,7 @@ public class Arm extends SubsystemBase {
   }
 
   public Command manualPivotCommand(DoubleSupplier joystickInput) {
-    return Commands.runEnd(() -> setSpeed(joystickInput.getAsDouble()), this::stopPivot)
+    return Commands.runEnd(() -> setSpeed(joystickInput.getAsDouble()), this::stopPivot, this)
         .withName("ArmManualPivot");
   }
 
