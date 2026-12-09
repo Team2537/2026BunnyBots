@@ -74,8 +74,8 @@ public class ArmIOReal implements ArmIO {
     configureLeftGrabberMotor();
     configureRightGrabberMotor();
 
-    leftPivotMotor.setPosition(0.0);
-    rightPivotMotor.setPosition(0.0);
+    leftPivotMotor.setPosition(ArmConstants.START_ANGLE);
+    rightPivotMotor.setPosition(ArmConstants.START_ANGLE);
 
     leftPivotAppliedVolts = leftPivotMotor.getMotorVoltage();
     leftPivotPosition = leftPivotMotor.getPosition();
