@@ -59,4 +59,5 @@ public final class ArmConstants {
   public static final Angle L2_ANGLE = Degrees.of(20.0);
   public static final Angle L3_ANGLE = Degrees.of(60.0);
   public static final Angle OVEN_ANGLE = Degrees.of(-30.0);
+  public static final Angle START_ANGLE = Degrees.of(-45.0);
 }
