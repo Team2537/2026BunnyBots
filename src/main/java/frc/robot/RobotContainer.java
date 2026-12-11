@@ -16,6 +16,7 @@ import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine;
+import frc.robot.commands.ArmCommands;
 import frc.robot.commands.DriveCommands;
 import frc.robot.generated.TunerConstants;
 import frc.robot.subsystems.arm.Arm;
@@ -27,7 +28,7 @@ import frc.robot.subsystems.drive.GyroIO;
 import frc.robot.subsystems.drive.GyroIOPigeon2;
 import frc.robot.subsystems.drive.ModuleIO;
 import frc.robot.subsystems.drive.ModuleIOSim;
-import frc.robot.subsystems.drive.ModuleIOTalonFX;
+import frc.robot.subsystems.drive.ModuleIOTalonFXFXS;
 import org.littletonrobotics.junction.networktables.LoggedDashboardChooser;
 
 /**
@@ -37,14 +38,13 @@ import org.littletonrobotics.junction.networktables.LoggedDashboardChooser;
  * subsystems, commands, and button mappings) should be declared here.
  */
 public class RobotContainer {
-  // Subsystems
   private final Drive drive;
   private final Arm arm;
 
-  // Controller
+  private final ArmCommands armCommands;
+
   private final CommandXboxController controller = new CommandXboxController(0);
 
-  // Dashboard inputs
   private final LoggedDashboardChooser<Command> autoChooser;
 
   /** The container for the robot. Contains subsystems, OI devices, and commands. */
@@ -57,11 +57,12 @@ public class RobotContainer {
         drive =
             new Drive(
                 new GyroIOPigeon2(),
-                new ModuleIOTalonFX(TunerConstants.FrontLeft),
-                new ModuleIOTalonFX(TunerConstants.FrontRight),
-                new ModuleIOTalonFX(TunerConstants.BackLeft),
-                new ModuleIOTalonFX(TunerConstants.BackRight));
+                new ModuleIOTalonFXFXS(TunerConstants.FrontLeft),
+                new ModuleIOTalonFXFXS(TunerConstants.FrontRight),
+                new ModuleIOTalonFXFXS(TunerConstants.BackLeft),
+                new ModuleIOTalonFXFXS(TunerConstants.BackRight));
         arm = new Arm(new ArmIOReal());
+        armCommands = new ArmCommands(arm);
 
         // The ModuleIOTalonFXS implementation provides an example implementation for
         // TalonFXS controller connected to a CANdi with a PWM encoder. The
@@ -92,6 +93,7 @@ public class RobotContainer {
                 new ModuleIOSim(TunerConstants.BackLeft),
                 new ModuleIOSim(TunerConstants.BackRight));
         arm = new Arm(new ArmIOCtreSim());
+        armCommands = new ArmCommands(arm);
         break;
 
       default:
@@ -104,6 +106,7 @@ public class RobotContainer {
                 new ModuleIO() {},
                 new ModuleIO() {});
         arm = new Arm(new ArmIO() {});
+        armCommands = new ArmCommands(arm);
         break;
     }
 
@@ -158,7 +161,7 @@ public class RobotContainer {
     // Switch to X pattern when X button is pressed
     controller.x().onTrue(Commands.runOnce(drive::stopWithX, drive));
 
-    // Reset gyro to 0° when B button is pressed
+    // Reset gyro to 0 when B button is pressed
     controller
         .b()
         .onTrue(
@@ -171,18 +174,18 @@ public class RobotContainer {
 
     // arm controller bindings (WIP)
     // to do: confirm bindings with driver for driver preference
-    arm.setDefaultCommand(arm.holdGamePieceCommand());
+    // arm.setDefaultCommand(armCommands.holdGamePieceCommand());
 
-    controller.leftTrigger().whileTrue(arm.manualPivotCommand(() -> 0.5));
-    controller.rightTrigger().whileTrue(arm.manualPivotCommand(() -> -0.5));
+    /*controller.leftTrigger().whileTrue(armCommands.manualPivotCommand(() -> 0.5));
+    controller.rightTrigger().whileTrue(armCommands.manualPivotCommand(() -> -0.5));
 
-    controller.povUp().whileTrue(arm.moveToL3Command());
-    controller.povLeft().whileTrue(arm.moveToL2Command());
-    controller.povDown().whileTrue(arm.moveToL1Command());
-    controller.povRight().whileTrue(arm.moveToOvenCommand());
+    controller.povUp().whileTrue(armCommands.moveToL3Command()); // can set to onTrue once we have validated closed-loop control works
+    controller.povLeft().whileTrue(armCommands.moveToL2Command());
+    controller.povDown().whileTrue(armCommands.moveToL1Command());
+    controller.povRight().whileTrue(armCommands.moveToOvenCommand());
 
-    controller.leftBumper().whileTrue(arm.grabGamePieceCommand());
-    controller.rightBumper().whileTrue(arm.releaseGamePieceCommand());
+    controller.leftBumper().whileTrue(armCommands.grabGamePieceCommand());
+    controller.rightBumper().whileTrue(armCommands.releaseGamePieceCommand());*/
     // have toggable manual vs sequenced command controls.
     // have one button to intake, one button to release, hold should be default command
   }
