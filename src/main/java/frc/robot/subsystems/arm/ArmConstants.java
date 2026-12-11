@@ -11,13 +11,13 @@ public final class ArmConstants {
 
   public static final int LEFT_PIVOT_MOTOR_ID = 21;
   // public static final int RIGHT_PIVOT_MOTOR_ID = 11;
-  public static final int LEFT_GRABBER_MOTOR_ID = 12;
-  public static final int RIGHT_GRABBER_MOTOR_ID = 13;
+  public static final int TOP_GRABBER_MOTOR_ID = 12;
+  public static final int BOTTOM_GRABBER_MOTOR_ID = 13;
 
   public static final boolean LEFT_PIVOT_MOTOR_INVERTED = false;
   // public static final boolean RIGHT_PIVOT_MOTOR_INVERTED = true;
-  public static final boolean LEFT_GRABBER_MOTOR_INVERTED = false;
-  public static final boolean RIGHT_GRABBER_MOTOR_INVERTED = true;
+  public static final boolean TOP_GRABBER_MOTOR_INVERTED = false;
+  public static final boolean BOTTOM_GRABBER_MOTOR_INVERTED = false;
 
   public static final double STATUS_UPDATE_HZ = 50.0;
 
