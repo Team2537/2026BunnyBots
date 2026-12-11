@@ -9,19 +9,19 @@ public final class ArmConstants {
 
   public static final double ARM_MAX_VOLTS = 12.0;
 
-  public static final int LEFT_PIVOT_MOTOR_ID = 10;
-  public static final int RIGHT_PIVOT_MOTOR_ID = 11;
+  public static final int LEFT_PIVOT_MOTOR_ID = 21;
+  // public static final int RIGHT_PIVOT_MOTOR_ID = 11;
   public static final int LEFT_GRABBER_MOTOR_ID = 12;
   public static final int RIGHT_GRABBER_MOTOR_ID = 13;
 
   public static final boolean LEFT_PIVOT_MOTOR_INVERTED = false;
-  public static final boolean RIGHT_PIVOT_MOTOR_INVERTED = true;
+  // public static final boolean RIGHT_PIVOT_MOTOR_INVERTED = true;
   public static final boolean LEFT_GRABBER_MOTOR_INVERTED = false;
   public static final boolean RIGHT_GRABBER_MOTOR_INVERTED = true;
 
   public static final double STATUS_UPDATE_HZ = 50.0;
 
-  public static final double PIVOT_GEAR_RATIO = 32.0 / 64.0;
+  public static final double PIVOT_GEAR_RATIO = 120;
   public static final double PIVOT_MOMENT_OF_INERTIA = 0.025; // kg*m^2
 
   public static final double PIVOT_KP = 0.0;
@@ -59,5 +59,5 @@ public final class ArmConstants {
   public static final Angle L2_ANGLE = Degrees.of(20.0);
   public static final Angle L3_ANGLE = Degrees.of(60.0);
   public static final Angle OVEN_ANGLE = Degrees.of(-30.0);
-  public static final Angle START_ANGLE = Degrees.of(-45.0);
+  public static final Angle START_ANGLE = Degrees.of(-60.0);
 }

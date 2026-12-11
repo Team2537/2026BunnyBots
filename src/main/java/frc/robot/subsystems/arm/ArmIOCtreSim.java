@@ -50,10 +50,6 @@ public class ArmIOCtreSim extends ArmIOReal {
     leftPivotTalonFXSim.Orientation = ChassisReference.CounterClockwise_Positive;
     leftPivotTalonFXSim.setMotorType(TalonFXSimState.MotorType.KrakenX60);
 
-    var rightPivotTalonFXSim = rightPivotMotor.getSimState();
-    rightPivotTalonFXSim.Orientation = ChassisReference.Clockwise_Positive;
-    rightPivotTalonFXSim.setMotorType(TalonFXSimState.MotorType.KrakenX60);
-
     var leftGrabberTalonFXSim = leftGrabberMotor.getSimState();
     leftGrabberTalonFXSim.Orientation = ChassisReference.CounterClockwise_Positive;
     leftGrabberTalonFXSim.setMotorType(TalonFXSimState.MotorType.KrakenX44);
@@ -66,13 +62,11 @@ public class ArmIOCtreSim extends ArmIOReal {
   @Override
   public void updateInputs(ArmIOInputs inputs) {
     var leftPivotTalonFXSim = leftPivotMotor.getSimState();
-    var rightPivotTalonFXSim = rightPivotMotor.getSimState();
     var leftGrabberTalonFXSim = leftGrabberMotor.getSimState();
     var rightGrabberTalonFXSim = rightGrabberMotor.getSimState();
 
     double batteryVoltage = RobotController.getBatteryVoltage();
     leftPivotTalonFXSim.setSupplyVoltage(batteryVoltage);
-    rightPivotTalonFXSim.setSupplyVoltage(batteryVoltage);
     leftGrabberTalonFXSim.setSupplyVoltage(batteryVoltage);
     rightGrabberTalonFXSim.setSupplyVoltage(batteryVoltage);
 
@@ -88,11 +82,6 @@ public class ArmIOCtreSim extends ArmIOReal {
     leftPivotTalonFXSim.setRawRotorPosition(
         Radians.of(pivotSim.getAngleRads()).times(PIVOT_GEAR_RATIO));
     leftPivotTalonFXSim.setRotorVelocity(
-        RadiansPerSecond.of(pivotSim.getVelocityRadPerSec()).times(PIVOT_GEAR_RATIO));
-
-    rightPivotTalonFXSim.setRawRotorPosition(
-        Radians.of(pivotSim.getAngleRads()).times(PIVOT_GEAR_RATIO));
-    rightPivotTalonFXSim.setRotorVelocity(
         RadiansPerSecond.of(pivotSim.getVelocityRadPerSec()).times(PIVOT_GEAR_RATIO));
 
     leftGrabberTalonFXSim.setRawRotorPosition(
