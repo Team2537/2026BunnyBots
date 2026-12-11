@@ -16,13 +16,8 @@ import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine;
-import frc.robot.commands.ArmCommands;
 import frc.robot.commands.DriveCommands;
 import frc.robot.generated.TunerConstants;
-import frc.robot.subsystems.arm.Arm;
-import frc.robot.subsystems.arm.ArmIO;
-import frc.robot.subsystems.arm.ArmIOReal;
-import frc.robot.subsystems.arm.ArmIOSim;
 import frc.robot.subsystems.drive.Drive;
 import frc.robot.subsystems.drive.GyroIO;
 import frc.robot.subsystems.drive.GyroIOPigeon2;
@@ -39,9 +34,9 @@ import org.littletonrobotics.junction.networktables.LoggedDashboardChooser;
  */
 public class RobotContainer {
   private final Drive drive;
-  private final Arm arm;
+  // private final Arm arm;
 
-  private final ArmCommands armCommands;
+  // private final ArmCommands armCommands;
 
   private final CommandXboxController controller = new CommandXboxController(0);
 
@@ -61,8 +56,8 @@ public class RobotContainer {
                 new ModuleIOTalonFX(TunerConstants.FrontRight),
                 new ModuleIOTalonFX(TunerConstants.BackLeft),
                 new ModuleIOTalonFX(TunerConstants.BackRight));
-        arm = new Arm(new ArmIOReal());
-        armCommands = new ArmCommands(arm);
+        // arm = new Arm(new ArmIOReal());
+        // armCommands = new ArmCommands(arm);
 
         // The ModuleIOTalonFXS implementation provides an example implementation for
         // TalonFXS controller connected to a CANdi with a PWM encoder. The
@@ -92,8 +87,8 @@ public class RobotContainer {
                 new ModuleIOSim(TunerConstants.FrontRight),
                 new ModuleIOSim(TunerConstants.BackLeft),
                 new ModuleIOSim(TunerConstants.BackRight));
-        arm = new Arm(new ArmIOSim());
-        armCommands = new ArmCommands(arm);
+        // arm = new Arm(new ArmIOSim());
+        // armCommands = new ArmCommands(arm);
         break;
 
       default:
@@ -105,8 +100,8 @@ public class RobotContainer {
                 new ModuleIO() {},
                 new ModuleIO() {},
                 new ModuleIO() {});
-        arm = new Arm(new ArmIO() {});
-        armCommands = new ArmCommands(arm);
+        // arm = new Arm(new ArmIO() {});
+        // armCommands = new ArmCommands(arm);
         break;
     }
 
@@ -174,9 +169,9 @@ public class RobotContainer {
 
     // arm controller bindings (WIP)
     // to do: confirm bindings with driver for driver preference
-    arm.setDefaultCommand(armCommands.holdGamePieceCommand());
+    // arm.setDefaultCommand(armCommands.holdGamePieceCommand());
 
-    controller.leftTrigger().whileTrue(armCommands.manualPivotCommand(() -> 0.5));
+    /*controller.leftTrigger().whileTrue(armCommands.manualPivotCommand(() -> 0.5));
     controller.rightTrigger().whileTrue(armCommands.manualPivotCommand(() -> -0.5));
 
     controller.povUp().onTrue(armCommands.moveToL3Command());
@@ -185,7 +180,7 @@ public class RobotContainer {
     controller.povRight().onTrue(armCommands.moveToOvenCommand());
 
     controller.leftBumper().whileTrue(armCommands.grabGamePieceCommand());
-    controller.rightBumper().whileTrue(armCommands.releaseGamePieceCommand());
+    controller.rightBumper().whileTrue(armCommands.releaseGamePieceCommand());*/
     // have toggable manual vs sequenced command controls.
     // have one button to intake, one button to release, hold should be default command
   }
