@@ -19,24 +19,25 @@ import com.ctre.phoenix6.signals.NeutralModeValue;
 import edu.wpi.first.math.MathUtil;
 import edu.wpi.first.units.measure.Angle;
 import frc.robot.Constants;
+import frc.robot.Robot;
 
 public class ArmIOReal implements ArmIO {
   private static final CANBus MECHANISM_CAN_BUS = new CANBus(Constants.MECHANISM_CAN_BUS);
 
-  private final TalonFX leftPivotMotor =
+  protected final TalonFX leftPivotMotor =
       new TalonFX(ArmConstants.LEFT_PIVOT_MOTOR_ID, MECHANISM_CAN_BUS);
-  private final TalonFX rightPivotMotor =
-      new TalonFX(ArmConstants.RIGHT_PIVOT_MOTOR_ID, MECHANISM_CAN_BUS);
-  private final TalonFX leftGrabberMotor =
+  // protected final TalonFX rightPivotMotor = new TalonFX(ArmConstants.RIGHT_PIVOT_MOTOR_ID,
+  // MECHANISM_CAN_BUS);
+  protected final TalonFX leftGrabberMotor =
       new TalonFX(ArmConstants.LEFT_GRABBER_MOTOR_ID, MECHANISM_CAN_BUS);
-  private final TalonFX rightGrabberMotor =
+  protected final TalonFX rightGrabberMotor =
       new TalonFX(ArmConstants.RIGHT_GRABBER_MOTOR_ID, MECHANISM_CAN_BUS);
 
   private final MotionMagicVoltage leftPivotPositionRequest = new MotionMagicVoltage(0.0);
-  private final MotionMagicVoltage rightPivotPositionRequest = new MotionMagicVoltage(0.0);
+  // private final MotionMagicVoltage rightPivotPositionRequest = new MotionMagicVoltage(0.0);
 
   private final VoltageOut leftPivotVoltageRequest = new VoltageOut(0.0);
-  private final VoltageOut rightPivotVoltageRequest = new VoltageOut(0.0);
+  // private final VoltageOut rightPivotVoltageRequest = new VoltageOut(0.0);
 
   private final VoltageOut leftGrabberVoltageRequest = new VoltageOut(0.0);
   private final VoltageOut rightGrabberVoltageRequest = new VoltageOut(0.0);
@@ -49,11 +50,11 @@ public class ArmIOReal implements ArmIO {
   private final StatusSignal<?> leftPivotSupplyCurrent;
   private final StatusSignal<?> leftPivotStatorCurrent;
 
-  private final StatusSignal<?> rightPivotAppliedVolts;
+  /*private final StatusSignal<?> rightPivotAppliedVolts;
   private final StatusSignal<?> rightPivotPosition;
   private final StatusSignal<?> rightPivotVelocity;
   private final StatusSignal<?> rightPivotSupplyCurrent;
-  private final StatusSignal<?> rightPivotStatorCurrent;
+  private final StatusSignal<?> rightPivotStatorCurrent;*/
 
   private final StatusSignal<?> leftGrabberAppliedVolts;
   private final StatusSignal<?> leftGrabberPosition;
@@ -69,12 +70,12 @@ public class ArmIOReal implements ArmIO {
 
   public ArmIOReal() {
     configureLeftPivotMotor();
-    configureRightPivotMotor();
+    // configureRightPivotMotor();
     configureLeftGrabberMotor();
     configureRightGrabberMotor();
 
-    leftPivotMotor.setPosition(0.0);
-    rightPivotMotor.setPosition(0.0);
+    leftPivotMotor.setPosition(ArmConstants.START_ANGLE);
+    // rightPivotMotor.setPosition(ArmConstants.START_ANGLE);
 
     leftPivotAppliedVolts = leftPivotMotor.getMotorVoltage();
     leftPivotPosition = leftPivotMotor.getPosition();
@@ -82,11 +83,11 @@ public class ArmIOReal implements ArmIO {
     leftPivotSupplyCurrent = leftPivotMotor.getSupplyCurrent();
     leftPivotStatorCurrent = leftPivotMotor.getStatorCurrent();
 
-    rightPivotAppliedVolts = rightPivotMotor.getMotorVoltage();
+    /*rightPivotAppliedVolts = rightPivotMotor.getMotorVoltage();
     rightPivotPosition = rightPivotMotor.getPosition();
     rightPivotVelocity = rightPivotMotor.getVelocity();
     rightPivotSupplyCurrent = rightPivotMotor.getSupplyCurrent();
-    rightPivotStatorCurrent = rightPivotMotor.getStatorCurrent();
+    rightPivotStatorCurrent = rightPivotMotor.getStatorCurrent();*/
 
     leftGrabberAppliedVolts = leftGrabberMotor.getMotorVoltage();
     leftGrabberPosition = leftGrabberMotor.getPosition();
@@ -107,11 +108,11 @@ public class ArmIOReal implements ArmIO {
         leftPivotVelocity,
         leftPivotSupplyCurrent,
         leftPivotStatorCurrent,
-        rightPivotAppliedVolts,
+        /*rightPivotAppliedVolts,
         rightPivotPosition,
         rightPivotVelocity,
         rightPivotSupplyCurrent,
-        rightPivotStatorCurrent,
+        rightPivotStatorCurrent,*/
         leftGrabberAppliedVolts,
         leftGrabberPosition,
         leftGrabberVelocity,
@@ -123,8 +124,7 @@ public class ArmIOReal implements ArmIO {
         rightGrabberSupplyCurrent,
         rightGrabberStatorCurrent);
 
-    ParentDevice.optimizeBusUtilizationForAll(
-        leftPivotMotor, rightPivotMotor, leftGrabberMotor, rightGrabberMotor);
+    ParentDevice.optimizeBusUtilizationForAll(leftPivotMotor, leftGrabberMotor, rightGrabberMotor);
   }
 
   @Override
@@ -135,11 +135,6 @@ public class ArmIOReal implements ArmIO {
         leftPivotVelocity,
         leftPivotSupplyCurrent,
         leftPivotStatorCurrent,
-        rightPivotAppliedVolts,
-        rightPivotPosition,
-        rightPivotVelocity,
-        rightPivotSupplyCurrent,
-        rightPivotStatorCurrent,
         leftGrabberAppliedVolts,
         leftGrabberPosition,
         leftGrabberVelocity,
@@ -156,12 +151,6 @@ public class ArmIOReal implements ArmIO {
     inputs.leftPivotVelocity = leftPivotVelocity.getValueAsDouble();
     inputs.leftPivotSupplyCurrent = leftPivotSupplyCurrent.getValueAsDouble();
     inputs.leftPivotStatorCurrent = leftPivotStatorCurrent.getValueAsDouble();
-
-    inputs.rightPivotAppliedVolts = rightPivotAppliedVolts.getValueAsDouble();
-    inputs.rightPivotPosition = rightPivotPosition.getValueAsDouble();
-    inputs.rightPivotVelocity = rightPivotVelocity.getValueAsDouble();
-    inputs.rightPivotSupplyCurrent = rightPivotSupplyCurrent.getValueAsDouble();
-    inputs.rightPivotStatorCurrent = rightPivotStatorCurrent.getValueAsDouble();
 
     inputs.leftGrabberAppliedVolts = leftGrabberAppliedVolts.getValueAsDouble();
     inputs.leftGrabberPosition = leftGrabberPosition.getValueAsDouble();
@@ -181,10 +170,6 @@ public class ArmIOReal implements ArmIO {
     double targetRotations = position.in(Rotations);
 
     leftPivotMotor.setControl(leftPivotPositionRequest.withPosition(targetRotations));
-
-    rightPivotMotor.setControl(
-        rightPivotPositionRequest.withPosition(
-            ArmConstants.RIGHT_PIVOT_MOTOR_INVERTED ? -targetRotations : targetRotations));
   }
 
   @Override
@@ -192,13 +177,11 @@ public class ArmIOReal implements ArmIO {
     double clampedSpeed = MathUtil.clamp(speed, -1, 1);
 
     leftPivotMotor.set(clampedSpeed);
-    rightPivotMotor.set(clampedSpeed);
   }
 
   public void stopPivot() {
 
     leftPivotMotor.set(0);
-    rightPivotMotor.set(0);
   }
 
   @Override
@@ -219,9 +202,7 @@ public class ArmIOReal implements ArmIO {
   private void setGrabberVoltage(double voltage) {
     double clampedVoltage = MathUtil.clamp(voltage, -12.0, 12.0);
     leftGrabberMotor.setControl(leftGrabberVoltageRequest.withOutput(clampedVoltage));
-    rightGrabberMotor.setControl(
-        rightGrabberVoltageRequest.withOutput(
-            ArmConstants.RIGHT_GRABBER_MOTOR_INVERTED ? -clampedVoltage : clampedVoltage));
+    rightGrabberMotor.setControl(rightGrabberVoltageRequest.withOutput(clampedVoltage));
   }
 
   public void stopGrabber() {
@@ -249,45 +230,21 @@ public class ArmIOReal implements ArmIO {
 
     config.Slot0 =
         new Slot0Configs()
-            .withKP(ArmConstants.PIVOT_KP)
-            .withKI(ArmConstants.PIVOT_KI)
-            .withKD(ArmConstants.PIVOT_KD);
+            .withKP(Robot.isSimulation() ? ArmConstants.PIVOT_SIM_KP : ArmConstants.PIVOT_KP)
+            .withKI(Robot.isSimulation() ? ArmConstants.PIVOT_SIM_KI : ArmConstants.PIVOT_KI)
+            .withKD(Robot.isSimulation() ? ArmConstants.PIVOT_SIM_KD : ArmConstants.PIVOT_KD)
+            .withKG(Robot.isSimulation() ? ArmConstants.PIVOT_SIM_KG : ArmConstants.PIVOT_KG);
 
     config.MotionMagic =
         new MotionMagicConfigs()
-            .withMotionMagicCruiseVelocity(ArmConstants.PIVOT_CRUISE_VELOCITY)
-            .withMotionMagicAcceleration(ArmConstants.PIVOT_ACCELERATION);
-
-    config.CurrentLimits.StatorCurrentLimit = ArmConstants.PIVOT_STATOR_CURRENT_LIMIT_AMPS;
-    config.CurrentLimits.StatorCurrentLimitEnable = true;
-    config.CurrentLimits.SupplyCurrentLimit = ArmConstants.PIVOT_SUPPLY_CURRENT_LIMIT_AMPS;
-    config.CurrentLimits.SupplyCurrentLimitEnable = true;
-
-    tryUntilOk(5, () -> leftPivotMotor.getConfigurator().apply(config, 0.25));
-  }
-
-  private void configureRightPivotMotor() {
-    TalonFXConfiguration config = new TalonFXConfiguration();
-
-    config.MotorOutput.NeutralMode = NeutralModeValue.Brake;
-
-    config.MotorOutput.Inverted =
-        ArmConstants.RIGHT_PIVOT_MOTOR_INVERTED
-            ? InvertedValue.Clockwise_Positive
-            : InvertedValue.CounterClockwise_Positive;
-
-    config.Feedback.SensorToMechanismRatio = ArmConstants.PIVOT_GEAR_RATIO;
-
-    config.Slot0 =
-        new Slot0Configs()
-            .withKP(ArmConstants.PIVOT_KP)
-            .withKI(ArmConstants.PIVOT_KI)
-            .withKD(ArmConstants.PIVOT_KD);
-
-    config.MotionMagic =
-        new MotionMagicConfigs()
-            .withMotionMagicCruiseVelocity(ArmConstants.PIVOT_CRUISE_VELOCITY)
-            .withMotionMagicAcceleration(ArmConstants.PIVOT_ACCELERATION);
+            .withMotionMagicCruiseVelocity(
+                Robot.isSimulation()
+                    ? ArmConstants.PIVOT_SIM_CRUISE_VELOCITY
+                    : ArmConstants.PIVOT_CRUISE_VELOCITY)
+            .withMotionMagicAcceleration(
+                Robot.isSimulation()
+                    ? ArmConstants.PIVOT_SIM_ACCELERATION
+                    : ArmConstants.PIVOT_ACCELERATION);
 
     config.CurrentLimits.StatorCurrentLimit = ArmConstants.PIVOT_STATOR_CURRENT_LIMIT_AMPS;
     config.CurrentLimits.StatorCurrentLimitEnable = true;
