@@ -92,7 +92,7 @@ public class RobotContainer {
                 new ModuleIOSim(TunerConstants.FrontRight),
                 new ModuleIOSim(TunerConstants.BackLeft),
                 new ModuleIOSim(TunerConstants.BackRight));
-        arm = new Arm(new ArmIOSim());
+        arm = new Arm(new ArmIOCtreSim());
         armCommands = new ArmCommands(arm);
         break;
 
