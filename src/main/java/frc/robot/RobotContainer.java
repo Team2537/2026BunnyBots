@@ -28,7 +28,7 @@ import frc.robot.subsystems.drive.GyroIO;
 import frc.robot.subsystems.drive.GyroIOPigeon2;
 import frc.robot.subsystems.drive.ModuleIO;
 import frc.robot.subsystems.drive.ModuleIOSim;
-import frc.robot.subsystems.drive.ModuleIOTalonFX;
+import frc.robot.subsystems.drive.ModuleIOTalonFXFXS;
 import org.littletonrobotics.junction.networktables.LoggedDashboardChooser;
 
 /**
@@ -57,10 +57,10 @@ public class RobotContainer {
         drive =
             new Drive(
                 new GyroIOPigeon2(),
-                new ModuleIOTalonFX(TunerConstants.FrontLeft),
-                new ModuleIOTalonFX(TunerConstants.FrontRight),
-                new ModuleIOTalonFX(TunerConstants.BackLeft),
-                new ModuleIOTalonFX(TunerConstants.BackRight));
+                new ModuleIOTalonFXFXS(TunerConstants.FrontLeft),
+                new ModuleIOTalonFXFXS(TunerConstants.FrontRight),
+                new ModuleIOTalonFXFXS(TunerConstants.BackLeft),
+                new ModuleIOTalonFXFXS(TunerConstants.BackRight));
         arm = new Arm(new ArmIOReal());
         armCommands = new ArmCommands(arm);
 
@@ -174,9 +174,9 @@ public class RobotContainer {
 
     // arm controller bindings (WIP)
     // to do: confirm bindings with driver for driver preference
-    arm.setDefaultCommand(armCommands.holdGamePieceCommand());
+    // arm.setDefaultCommand(armCommands.holdGamePieceCommand());
 
-    controller.leftTrigger().whileTrue(armCommands.manualPivotCommand(() -> 0.5));
+    /*controller.leftTrigger().whileTrue(armCommands.manualPivotCommand(() -> 0.5));
     controller.rightTrigger().whileTrue(armCommands.manualPivotCommand(() -> -0.5));
 
     controller.povUp().whileTrue(armCommands.moveToL3Command()); // can set to onTrue once we have validated closed-loop control works
@@ -185,7 +185,7 @@ public class RobotContainer {
     controller.povRight().whileTrue(armCommands.moveToOvenCommand());
 
     controller.leftBumper().whileTrue(armCommands.grabGamePieceCommand());
-    controller.rightBumper().whileTrue(armCommands.releaseGamePieceCommand());
+    controller.rightBumper().whileTrue(armCommands.releaseGamePieceCommand());*/
     // have toggable manual vs sequenced command controls.
     // have one button to intake, one button to release, hold should be default command
   }
