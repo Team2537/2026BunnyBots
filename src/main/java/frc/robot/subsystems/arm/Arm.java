@@ -4,10 +4,7 @@ import static edu.wpi.first.units.Units.Rotations;
 
 import edu.wpi.first.math.MathUtil;
 import edu.wpi.first.units.measure.Angle;
-import edu.wpi.first.wpilibj2.command.Command;
-import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
-import java.util.function.DoubleSupplier;
 import org.littletonrobotics.junction.Logger;
 
 public class Arm extends SubsystemBase {
@@ -83,49 +80,5 @@ public class Arm extends SubsystemBase {
 
   public void stop() {
     io.stopArm();
-  }
-
-  public Command setPositionCommand(Angle position) {
-    return Commands.runEnd(() -> setPosition(position), () -> stopPivot(), this);
-  }
-
-  public Command moveToL1Command() {
-    return setPositionCommand(ArmConstants.L1_ANGLE).withName("ArmMoveToL1");
-  }
-
-  public Command moveToL2Command() {
-    return setPositionCommand(ArmConstants.L2_ANGLE).withName("ArmMoveToL2");
-  }
-
-  public Command moveToL3Command() {
-    return setPositionCommand(ArmConstants.L3_ANGLE).withName("ArmMoveToL3");
-  }
-
-  // Moves the arm to the oven scoring position
-  public Command moveToOvenCommand() {
-    return setPositionCommand(ArmConstants.OVEN_ANGLE).withName("ArmMoveToOven");
-  }
-
-  public Command manualPivotCommand(DoubleSupplier joystickInput) {
-    return Commands.runEnd(() -> setSpeed(joystickInput.getAsDouble()), this::stopPivot)
-        .withName("ArmManualPivot");
-  }
-
-  // Runs the grabber while the command is active.
-  public Command grabGamePieceCommand() {
-    return runEnd(this::grabGamePiece, this::stopGrabber).withName("ArmGrabGamePiece");
-  }
-
-  // Releases the game piece while the command is active.
-  public Command releaseGamePieceCommand() {
-    return runEnd(this::releaseGamePiece, this::stopGrabber).withName("ArmReleaseGamePiece");
-  }
-
-  public Command holdGamePieceCommand() {
-    return runOnce(this::holdGamePiece).withName("ArmHoldGamePiece");
-  }
-
-  public Command stopCommand() {
-    return runOnce(this::stop).withName("ArmStop");
   }
 }
