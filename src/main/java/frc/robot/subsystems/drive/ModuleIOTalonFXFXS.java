@@ -128,9 +128,8 @@ public class ModuleIOTalonFXFXS implements ModuleIO {
     turnConfig.ExternalFeedback.FeedbackRemoteSensorID = constants.EncoderId;
     turnConfig.ExternalFeedback.ExternalFeedbackSensorSource =
         switch (constants.FeedbackSource) {
-          case RemoteCANdiPWM1 -> ExternalFeedbackSensorSourceValue.RemoteCANdiPWM1;
-          case FusedCANdiPWM1 -> ExternalFeedbackSensorSourceValue.FusedCANdiPWM1;
-          case SyncCANdiPWM1 -> ExternalFeedbackSensorSourceValue.SyncCANdiPWM1;
+          case FusedCANcoder -> ExternalFeedbackSensorSourceValue.FusedCANcoder;
+          case RemoteCANcoder -> ExternalFeedbackSensorSourceValue.RemoteCANcoder;
           default -> throw new RuntimeException(
               "You have selected a turn feedback source that is not supported by the default implementation of ModuleIOTalonFXS (CANdi PWM 1). Please check the AdvantageKit documentation for more information on alternative configurations: https://docs.advantagekit.org/getting-started/template-projects/talonfx-swerve-template#custom-module-implementations");
         };
