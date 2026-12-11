@@ -19,7 +19,7 @@ public class ArmIOCtreSim extends ArmIOReal {
   private static final double PIVOT_GEAR_RATIO = ArmConstants.PIVOT_GEAR_RATIO;
   private static final double GRABBER_GEAR_RATIO = 1.0;
 
-  private static final DCMotor PIVOT_GEARBOX = DCMotor.getKrakenX60Foc(2);
+  private static final DCMotor PIVOT_GEARBOX = DCMotor.getKrakenX60Foc(1);
   private static final DCMotor LEFT_GRABBER_GEARBOX = DCMotor.getKrakenX44Foc(1);
   private static final DCMotor RIGHT_GRABBER_GEARBOX = DCMotor.getKrakenX44Foc(1);
 
