@@ -33,7 +33,7 @@ public final class ArmConstants {
   public static final double PIVOT_SIM_KP = 2.0; // = PIVOT_KP;
   public static final double PIVOT_SIM_KI = 0.0; // = PIVOT_KI;
   public static final double PIVOT_SIM_KD = 5.0; // = PIVOT_KD;
-  public static final double PIVOT_SIM_KG = 0.5; // = PIVOT_KG;
+  public static final double PIVOT_SIM_KG = 0.0; // = PIVOT_KG;
 
   public static final double PIVOT_CRUISE_VELOCITY = 0.0;
   public static final double PIVOT_ACCELERATION = 0.0;
@@ -66,7 +66,7 @@ public final class ArmConstants {
 
   // Angle limits
   public static final Angle MAX_ANGLE = Degrees.of(80);
-  public static final Angle MIN_ANGLE = Degrees.of(-10);
-  public static final Angle MAX_ANGLE_SAFE = MAX_ANGLE.minus(Degrees.of(2));
-  public static final Angle MIN_ANGLE_SAFE = MIN_ANGLE.plus(Degrees.of(2));
+  public static final Angle MIN_ANGLE = Degrees.of(-60);
+  public static final Angle MAX_ANGLE_SAFE = MAX_ANGLE.minus(Degrees.of(10));
+  public static final Angle MIN_ANGLE_SAFE = MIN_ANGLE.plus(Degrees.of(10));
 }

@@ -11,6 +11,7 @@ import edu.wpi.first.math.system.plant.LinearSystemId;
 import edu.wpi.first.wpilibj.RobotController;
 import edu.wpi.first.wpilibj.simulation.DCMotorSim;
 import edu.wpi.first.wpilibj.simulation.SingleJointedArmSim;
+import org.littletonrobotics.junction.Logger;
 
 public class ArmIOCtreSim extends ArmIOReal {
 
@@ -29,10 +30,10 @@ public class ArmIOCtreSim extends ArmIOReal {
           PIVOT_GEAR_RATIO,
           ArmConstants.PIVOT_MOMENT_OF_INERTIA,
           1.0, // should be in ArmConstants
-          Degrees.of(-50).in(Radians), // should be in ArmConstants
-          Degrees.of(50).in(Radians), // should be in ArmConstants
+          ArmConstants.MIN_ANGLE.in(Radians), // should be in ArmConstants
+          ArmConstants.MAX_ANGLE.in(Radians), // should be in ArmConstants
           true, // enable gravity,
-          Degrees.of(0).in(Radians));
+          ArmConstants.START_ANGLE.in(Radians));
 
   private final DCMotorSim leftGrabberSim =
       new DCMotorSim(
@@ -46,6 +47,8 @@ public class ArmIOCtreSim extends ArmIOReal {
 
   public ArmIOCtreSim() {
     super();
+    // The next line prevents the sim model and ctre model from being desynced
+    leftPivotMotor.setPosition(Degrees.of(0));
     var leftPivotTalonFXSim = leftPivotMotor.getSimState();
     leftPivotTalonFXSim.Orientation = ChassisReference.CounterClockwise_Positive;
     leftPivotTalonFXSim.setMotorType(TalonFXSimState.MotorType.KrakenX60);
@@ -94,5 +97,7 @@ public class ArmIOCtreSim extends ArmIOReal {
     rightGrabberTalonFXSim.setRotorVelocity(
         rightGrabberSim.getAngularVelocity().times(GRABBER_GEAR_RATIO));
     super.updateInputs(inputs);
+
+    Logger.recordOutput("Arm/SimAngleDegrees", Radians.of(pivotSim.getAngleRads()).in(Degrees));
   }
 }

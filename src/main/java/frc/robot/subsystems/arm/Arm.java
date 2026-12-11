@@ -1,10 +1,12 @@
 package frc.robot.subsystems.arm;
 
+import static edu.wpi.first.units.Units.Degrees;
 import static edu.wpi.first.units.Units.Rotations;
 
 import edu.wpi.first.math.MathUtil;
 import edu.wpi.first.units.measure.Angle;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
+import java.util.Optional;
 import org.littletonrobotics.junction.Logger;
 
 public class Arm extends SubsystemBase {
@@ -15,6 +17,8 @@ public class Arm extends SubsystemBase {
   private final ArmIOInputsAutoLogged inputs = new ArmIOInputsAutoLogged();
   private final ArmMech2d mech2d = new ArmMech2d();
 
+  private Optional<Angle> targetPivotAngle = Optional.empty();
+
   public Arm(ArmIO io) {
     this.io = io;
   }
@@ -23,10 +27,15 @@ public class Arm extends SubsystemBase {
   public void periodic() {
     io.updateInputs(inputs);
     Logger.processInputs("Arm", inputs);
+    Logger.recordOutput("Arm/PivotAngleDegrees", getPivotPosition().in(Degrees));
+    Logger.recordOutput(
+        "Arm/TargetAngleDegrees",
+        targetPivotAngle.isPresent() ? targetPivotAngle.get().in(Degrees) : Double.NaN);
     mech2d.changeArmAngle(Rotations.of(inputs.leftPivotPosition));
   }
 
   public void setPosition(Angle position) {
+    targetPivotAngle = Optional.of(position);
     if (position.lt(ArmConstants.MIN_ANGLE_SAFE)) {
       position = ArmConstants.MIN_ANGLE_SAFE;
     }
@@ -37,6 +46,7 @@ public class Arm extends SubsystemBase {
   }
 
   public void setSpeed(double speed) {
+    targetPivotAngle = Optional.empty();
     if (speed > 0 && getPivotPosition().gte(ArmConstants.MAX_ANGLE_SAFE)) {
       speed = 0;
     }
@@ -47,6 +57,7 @@ public class Arm extends SubsystemBase {
   }
 
   public void stopPivot() {
+    targetPivotAngle = Optional.empty();
     io.stopPivot();
   }
 
@@ -54,24 +65,17 @@ public class Arm extends SubsystemBase {
     return inputs.leftPivotPosition;
   }
 
-  public double getRightPivotPosition() {
-    return inputs.rightPivotPosition;
-  }
-
   public Angle getPivotPosition() {
-    return Rotations.of((inputs.leftPivotPosition + inputs.rightPivotPosition) / 2.0);
+    return Rotations.of(inputs.leftPivotPosition);
   }
 
   public boolean isAtPosition(Angle position) {
-    double target = position.in(edu.wpi.first.units.Units.Rotations);
+    double target = position.in(Rotations);
 
     boolean leftAtPosition =
         Math.abs(inputs.leftPivotPosition - target) <= PIVOT_TOLERANCE_ROTATIONS;
 
-    boolean rightAtPosition =
-        Math.abs(inputs.rightPivotPosition - target) <= PIVOT_TOLERANCE_ROTATIONS;
-
-    return leftAtPosition && rightAtPosition;
+    return leftAtPosition;
   }
 
   public void grabGamePiece() {
@@ -91,6 +95,7 @@ public class Arm extends SubsystemBase {
   }
 
   public void stop() {
+    targetPivotAngle = Optional.empty();
     io.stopArm();
   }
 }

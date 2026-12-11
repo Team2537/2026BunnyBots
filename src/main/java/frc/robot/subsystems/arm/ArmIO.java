@@ -13,12 +13,6 @@ public interface ArmIO {
     public double leftPivotSupplyCurrent = 0.0;
     public double leftPivotStatorCurrent = 0.0;
 
-    public double rightPivotAppliedVolts = 0.0;
-    public double rightPivotPosition = 0.0;
-    public double rightPivotVelocity = 0.0;
-    public double rightPivotSupplyCurrent = 0.0;
-    public double rightPivotStatorCurrent = 0.0;
-
     public double leftGrabberAppliedVolts = 0.0;
     public double leftGrabberPosition = 0.0;
     public double leftGrabberVelocity = 0.0;

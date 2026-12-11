@@ -174,18 +174,19 @@ public class RobotContainer {
 
     // arm controller bindings (WIP)
     // to do: confirm bindings with driver for driver preference
-    // arm.setDefaultCommand(armCommands.holdGamePieceCommand());
+    arm.setDefaultCommand(armCommands.holdGamePieceCommand());
 
-    /*controller.leftTrigger().whileTrue(armCommands.manualPivotCommand(() -> 0.5));
+    controller.leftTrigger().whileTrue(armCommands.manualPivotCommand(() -> 0.5));
     controller.rightTrigger().whileTrue(armCommands.manualPivotCommand(() -> -0.5));
 
-    controller.povUp().whileTrue(armCommands.moveToL3Command()); // can set to onTrue once we have validated closed-loop control works
+    // can set to onTrue once we have validated closed-loop control
+    controller.povUp().whileTrue(armCommands.moveToL3Command());
     controller.povLeft().whileTrue(armCommands.moveToL2Command());
     controller.povDown().whileTrue(armCommands.moveToL1Command());
     controller.povRight().whileTrue(armCommands.moveToOvenCommand());
 
     controller.leftBumper().whileTrue(armCommands.grabGamePieceCommand());
-    controller.rightBumper().whileTrue(armCommands.releaseGamePieceCommand());*/
+    controller.rightBumper().whileTrue(armCommands.releaseGamePieceCommand());
     // have toggable manual vs sequenced command controls.
     // have one button to intake, one button to release, hold should be default command
   }
