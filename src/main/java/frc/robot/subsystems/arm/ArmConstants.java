@@ -1,8 +1,11 @@
 package frc.robot.subsystems.arm;
 
 import static edu.wpi.first.units.Units.Degrees;
+import static edu.wpi.first.units.Units.Volts;
 
 import edu.wpi.first.units.measure.Angle;
+import frc.robot.util.DashboardUnit.DashboardAngle;
+import frc.robot.util.DashboardUnit.DashboardVoltage;
 
 public final class ArmConstants {
   private ArmConstants() {}
@@ -45,9 +48,12 @@ public final class ArmConstants {
   public static final double PIVOT_STATOR_CURRENT_LIMIT_AMPS = 40.0;
   public static final double PIVOT_SUPPLY_CURRENT_LIMIT_AMPS = 30.0;
 
-  public static final double GRABBER_INTAKE_VOLTS = 6.0;
-  public static final double GRABBER_RELEASE_VOLTS = -6.0;
-  public static final double GRABBER_HOLD_VOLTS = 3.0;
+  public static final DashboardVoltage GRABBER_INTAKE_VOLTS =
+      new DashboardVoltage("Arm/Grabber/GRABBER_INTAKE_VOLTS", Volts.of(6.0));
+  public static final DashboardVoltage GRABBER_RELEASE_VOLTS =
+      new DashboardVoltage("Arm/Grabber/GRABBER_RELEASE_VOLTS", Volts.of(-6.0));
+  public static final DashboardVoltage GRABBER_HOLD_VOLTS =
+      new DashboardVoltage("Arm/Grabber/GRABBER_HOLD_VOLTS", Volts.of(3.0));
 
   public static final double GRABBER_STATOR_CURRENT_LIMIT_AMPS = 40.0;
   public static final double GRABBER_SUPPLY_CURRENT_LIMIT_AMPS = 30.0;
@@ -59,10 +65,14 @@ public final class ArmConstants {
   public static final Angle START_ANGLE = Degrees.of(-60.0);
 
   // Goal angles
-  public static final Angle L1_ANGLE = Degrees.of(-10.0);
-  public static final Angle L2_ANGLE = Degrees.of(20.0);
-  public static final Angle L3_ANGLE = Degrees.of(60.0);
-  public static final Angle OVEN_ANGLE = Degrees.of(-30.0);
+  public static final DashboardAngle L1_ANGLE =
+      new DashboardAngle("Arm/GoalAngles/L1_ANGLE", Degrees.of(-10.0));
+  public static final DashboardAngle L2_ANGLE =
+      new DashboardAngle("Arm/GoalAngles/L2_ANGLE", Degrees.of(20.0));
+  public static final DashboardAngle L3_ANGLE =
+      new DashboardAngle("Arm/GoalAngles/L3_ANGLE", Degrees.of(60.0));
+  public static final DashboardAngle OVEN_ANGLE =
+      new DashboardAngle("Arm/GoalAngles/OVEN_ANGLE", Degrees.of(-30.0));
 
   // Angle limits
   public static final Angle MAX_ANGLE = Degrees.of(80);

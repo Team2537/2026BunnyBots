@@ -1,10 +1,12 @@
 package frc.robot.commands;
 
+import edu.wpi.first.units.AngleUnit;
 import edu.wpi.first.units.measure.Angle;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
 import frc.robot.subsystems.arm.Arm;
 import frc.robot.subsystems.arm.ArmConstants;
+import frc.robot.util.DashboardUnit;
 import java.util.function.DoubleSupplier;
 
 public class ArmCommands {
@@ -14,8 +16,14 @@ public class ArmCommands {
     this.arm = arm;
   }
 
-  public Command setPositionCommand(Angle position) {
-    return Commands.runEnd(() -> arm.setPosition(position), () -> arm.stopPivot(), arm);
+  /**
+   * Tells the arm to move to a set position
+   *
+   * @param position The angle to move to. Passes in a dashboard unit so we can tune without
+   *     redeploying
+   */
+  public Command setPositionCommand(DashboardUnit<AngleUnit, Angle> position) {
+    return Commands.runEnd(() -> arm.setPosition(position.get()), () -> arm.stopPivot(), arm);
   }
 
   public Command moveToL1Command() {
