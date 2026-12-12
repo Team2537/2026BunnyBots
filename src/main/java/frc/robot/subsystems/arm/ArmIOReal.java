@@ -1,6 +1,7 @@
 package frc.robot.subsystems.arm;
 
 import static edu.wpi.first.units.Units.Rotations;
+import static edu.wpi.first.units.Units.Volts;
 import static frc.robot.util.PhoenixUtil.tryUntilOk;
 
 import com.ctre.phoenix6.BaseStatusSignal;
@@ -186,17 +187,17 @@ public class ArmIOReal implements ArmIO {
 
   @Override
   public void grabGamePiece() {
-    setGrabberVoltage(ArmConstants.GRABBER_INTAKE_VOLTS);
+    setGrabberVoltage(ArmConstants.GRABBER_INTAKE_VOLTS.get().in(Volts));
   }
 
   @Override
   public void releaseGamePiece() {
-    setGrabberVoltage(ArmConstants.GRABBER_RELEASE_VOLTS);
+    setGrabberVoltage(ArmConstants.GRABBER_RELEASE_VOLTS.get().in(Volts));
   }
 
   @Override
   public void holdGamePiece() {
-    setGrabberVoltage(ArmConstants.GRABBER_HOLD_VOLTS);
+    setGrabberVoltage(ArmConstants.GRABBER_HOLD_VOLTS.get().in(Volts));
   }
 
   private void setGrabberVoltage(double voltage) {
