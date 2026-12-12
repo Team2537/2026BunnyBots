@@ -70,9 +70,9 @@ public final class ArmConstants {
   public static final DashboardAngle L1_ANGLE =
       new DashboardAngle("Arm/GoalAngles/L1_ANGLE", Degrees.of(-10.0));
   public static final DashboardAngle L2_ANGLE =
-      new DashboardAngle("Arm/GoalAngles/L2_ANGLE", Degrees.of(20.0));
+      new DashboardAngle("Arm/GoalAngles/L2_ANGLE", Degrees.of(25.0));
   public static final DashboardAngle L3_ANGLE =
-      new DashboardAngle("Arm/GoalAngles/L3_ANGLE", Degrees.of(60.0));
+      new DashboardAngle("Arm/GoalAngles/L3_ANGLE", Degrees.of(67.0));
   public static final DashboardAngle OVEN_ANGLE =
       new DashboardAngle("Arm/GoalAngles/OVEN_ANGLE", Degrees.of(-30.0));
   public static final DashboardAngle HOPPER_ANGLE =
