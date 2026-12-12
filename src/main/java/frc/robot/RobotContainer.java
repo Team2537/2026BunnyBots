@@ -22,6 +22,7 @@ import frc.robot.commands.ArmCommands;
 import frc.robot.commands.DriveCommands;
 import frc.robot.generated.TunerConstants;
 import frc.robot.subsystems.arm.Arm;
+import frc.robot.subsystems.arm.ArmConstants;
 import frc.robot.subsystems.arm.ArmIO;
 import frc.robot.subsystems.arm.ArmIOCtreSim;
 import frc.robot.subsystems.arm.ArmIOReal;
@@ -193,12 +194,12 @@ public class RobotContainer {
     controller.rightTrigger().whileTrue(armCommands.manualPivotCommand(() -> -0.5));
 
     // can set to onTrue once we have validated closed-loop control
-    controller.povUp().onTrue(armCommands.moveToL3Command());
-    controller.povLeft().onTrue(armCommands.moveToL2Command());
-    controller.povDown().onTrue(armCommands.moveToL1Command());
-    controller.povRight().onTrue(armCommands.moveToHopperCommand());
+    controller.povUp().onTrue(armCommands.moveAndRunCommand(ArmConstants.L3_ANGLE));
+    controller.povLeft().onTrue(armCommands.moveAndRunCommand(ArmConstants.L2_ANGLE));
+    controller.povDown().onTrue(armCommands.moveAndRunCommand(ArmConstants.L1_ANGLE));
+    controller.povRight().onTrue(armCommands.moveAndRunCommand(ArmConstants.HOPPER_ANGLE));
 
-    controller.y().onTrue(armCommands.moveToOvenCommand());
+    controller.y().onTrue(armCommands.moveAndRunCommand(ArmConstants.OVEN_ANGLE));
     controller.leftBumper().whileTrue(armCommands.grabGamePieceCommand());
     controller.rightBumper().whileTrue(armCommands.releaseGamePieceCommand());
     // have toggable manual vs sequenced command controls.

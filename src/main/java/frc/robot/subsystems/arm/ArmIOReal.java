@@ -271,6 +271,8 @@ public class ArmIOReal implements ArmIO {
     config.CurrentLimits.StatorCurrentLimit = ArmConstants.GRABBER_STATOR_CURRENT_LIMIT_AMPS;
     config.CurrentLimits.StatorCurrentLimitEnable = true;
     config.CurrentLimits.SupplyCurrentLimit = ArmConstants.GRABBER_SUPPLY_CURRENT_LIMIT_AMPS;
+    config.CurrentLimits.SupplyCurrentLowerLimit =
+        ArmConstants.GRABBER_LOWER_SUPPLY_CURRENT_LIMIT_AMPS;
     config.CurrentLimits.SupplyCurrentLimitEnable = true;
 
     tryUntilOk(5, () -> leftGrabberMotor.getConfigurator().apply(config, 0.25));
