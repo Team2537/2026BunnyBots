@@ -10,6 +10,8 @@ package frc.robot;
 import com.pathplanner.lib.auto.AutoBuilder;
 import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.math.geometry.Rotation2d;
+import edu.wpi.first.wpilibj.DriverStation;
+import edu.wpi.first.wpilibj.DriverStation.Alliance;
 import edu.wpi.first.wpilibj.GenericHID;
 import edu.wpi.first.wpilibj.XboxController;
 import edu.wpi.first.wpilibj2.command.Command;
@@ -175,7 +177,11 @@ public class RobotContainer {
             Commands.runOnce(
                     () ->
                         drive.setPose(
-                            new Pose2d(drive.getPose().getTranslation(), Rotation2d.kZero)),
+                            new Pose2d(
+                                drive.getPose().getTranslation(),
+                                DriverStation.getAlliance().get() == Alliance.Blue
+                                    ? Rotation2d.kZero
+                                    : Rotation2d.k180deg)),
                     drive)
                 .ignoringDisable(true));
 
@@ -190,8 +196,9 @@ public class RobotContainer {
     controller.povUp().onTrue(armCommands.moveToL3Command());
     controller.povLeft().onTrue(armCommands.moveToL2Command());
     controller.povDown().onTrue(armCommands.moveToL1Command());
-    controller.povRight().onTrue(armCommands.moveToOvenCommand());
+    controller.povRight().onTrue(armCommands.moveToHopperCommand());
 
+    controller.y().onTrue(armCommands.moveToOvenCommand());
     controller.leftBumper().whileTrue(armCommands.grabGamePieceCommand());
     controller.rightBumper().whileTrue(armCommands.releaseGamePieceCommand());
     // have toggable manual vs sequenced command controls.

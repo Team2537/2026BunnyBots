@@ -75,6 +75,8 @@ public final class ArmConstants {
       new DashboardAngle("Arm/GoalAngles/L3_ANGLE", Degrees.of(60.0));
   public static final DashboardAngle OVEN_ANGLE =
       new DashboardAngle("Arm/GoalAngles/OVEN_ANGLE", Degrees.of(-30.0));
+  public static final DashboardAngle HOPPER_ANGLE =
+      new DashboardAngle("Arm/GoalAngles/HOPPER_ANGLE", Degrees.of(-50));
 
   // Angle limits
   public static final Angle MAX_ANGLE = Degrees.of(80);

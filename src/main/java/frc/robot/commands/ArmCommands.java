@@ -42,6 +42,10 @@ public class ArmCommands {
     return setPositionCommand(ArmConstants.OVEN_ANGLE).withName("ArmMoveToOven");
   }
 
+  public Command moveToHopperCommand() {
+    return setPositionCommand(ArmConstants.HOPPER_ANGLE).withName("ArmMoveToHopper");
+  }
+
   public Command manualPivotCommand(DoubleSupplier joystickInput) {
     return Commands.runEnd(
             () -> arm.setSpeed(joystickInput.getAsDouble()), () -> arm.stopPivot(), arm)
