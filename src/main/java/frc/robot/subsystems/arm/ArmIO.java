@@ -18,12 +18,14 @@ public interface ArmIO {
     public double leftGrabberVelocity = 0.0;
     public double leftGrabberSupplyCurrent = 0.0;
     public double leftGrabberStatorCurrent = 0.0;
+    public double leftGrabberTemperatureCelsius = 0.0;
 
     public double rightGrabberAppliedVolts = 0.0;
     public double rightGrabberPosition = 0.0;
     public double rightGrabberVelocity = 0.0;
     public double rightGrabberSupplyCurrent = 0.0;
     public double rightGrabberStatorCurrent = 0.0;
+    public double rightGrabberTemperatureCelsius = 0.0;
   }
 
   public default void updateInputs(ArmIOInputs inputs) {}

@@ -142,7 +142,6 @@ public class ArmIOReal implements ArmIO {
         leftGrabberVelocity,
         leftGrabberSupplyCurrent,
         leftGrabberStatorCurrent,
-        rightGrabberAppliedVolts,
         rightGrabberPosition,
         rightGrabberVelocity,
         rightGrabberSupplyCurrent,
