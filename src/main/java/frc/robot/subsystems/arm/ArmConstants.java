@@ -27,7 +27,7 @@ public final class ArmConstants {
   public static final double PIVOT_GEAR_RATIO = 120;
   public static final double PIVOT_MOMENT_OF_INERTIA = 0.025; // kg*m^2
 
-  public static final double PIVOT_KP = 0.0;
+  public static final double PIVOT_KP = 150;
   public static final double PIVOT_KI = 0.0;
   public static final double PIVOT_KD = 0.0;
   public static final double PIVOT_KG = 0.0;
@@ -38,8 +38,8 @@ public final class ArmConstants {
   public static final double PIVOT_SIM_KD = 5.0; // = PIVOT_KD;
   public static final double PIVOT_SIM_KG = 0.0; // = PIVOT_KG;
 
-  public static final double PIVOT_CRUISE_VELOCITY = 0.0;
-  public static final double PIVOT_ACCELERATION = 0.0;
+  public static final double PIVOT_CRUISE_VELOCITY = 10.0;
+  public static final double PIVOT_ACCELERATION = 1.0;
   // These exist so we can keep the values to zero on the real robot before we know it's safe.
   // We can set them equal to each other after that.
   public static final double PIVOT_SIM_CRUISE_VELOCITY = 5.0; // = PIVOT_CRUISE_VELOCITY;

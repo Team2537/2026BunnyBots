@@ -187,10 +187,10 @@ public class RobotContainer {
     controller.rightTrigger().whileTrue(armCommands.manualPivotCommand(() -> -0.5));
 
     // can set to onTrue once we have validated closed-loop control
-    controller.povUp().whileTrue(armCommands.moveToL3Command());
-    controller.povLeft().whileTrue(armCommands.moveToL2Command());
-    controller.povDown().whileTrue(armCommands.moveToL1Command());
-    controller.povRight().whileTrue(armCommands.moveToOvenCommand());
+    controller.povUp().onTrue(armCommands.moveToL3Command());
+    controller.povLeft().onTrue(armCommands.moveToL2Command());
+    controller.povDown().onTrue(armCommands.moveToL1Command());
+    controller.povRight().onTrue(armCommands.moveToOvenCommand());
 
     controller.leftBumper().whileTrue(armCommands.grabGamePieceCommand());
     controller.rightBumper().whileTrue(armCommands.releaseGamePieceCommand());
