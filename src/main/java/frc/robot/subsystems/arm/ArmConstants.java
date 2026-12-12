@@ -49,14 +49,17 @@ public final class ArmConstants {
   public static final double PIVOT_SUPPLY_CURRENT_LIMIT_AMPS = 30.0;
 
   public static final DashboardVoltage GRABBER_INTAKE_VOLTS =
-      new DashboardVoltage("Arm/Grabber/GRABBER_INTAKE_VOLTS", Volts.of(6.0));
+      new DashboardVoltage("Arm/Grabber/GRABBER_INTAKE_VOLTS", Volts.of(3.0));
   public static final DashboardVoltage GRABBER_RELEASE_VOLTS =
-      new DashboardVoltage("Arm/Grabber/GRABBER_RELEASE_VOLTS", Volts.of(-6.0));
+      new DashboardVoltage("Arm/Grabber/GRABBER_RELEASE_VOLTS", Volts.of(-3.0));
   public static final DashboardVoltage GRABBER_HOLD_VOLTS =
-      new DashboardVoltage("Arm/Grabber/GRABBER_HOLD_VOLTS", Volts.of(3.0));
+      new DashboardVoltage("Arm/Grabber/GRABBER_HOLD_VOLTS", Volts.of(1.5));
 
-  public static final double GRABBER_STATOR_CURRENT_LIMIT_AMPS = 40.0;
-  public static final double GRABBER_SUPPLY_CURRENT_LIMIT_AMPS = 30.0;
+  public static final double GRABBER_STATOR_CURRENT_LIMIT_AMPS = 35.0;
+  public static final double GRABBER_SUPPLY_CURRENT_LIMIT_AMPS = 35.0;
+  public static final double GRABBER_LOWER_STATOR_CURRENT_LIMIT_AMPS = 25.0;
+  public static final double GRABBER_LOWER_SUPPLY_CURRENT_LIMIT_AMPS = 25.0;
+
 
   public static final double GRABBER_GEAR_RATIO = 12 / 20;
   public static final double GRABBER_MOMENT_OF_INERTIA = 0.01; // kg*m^2
