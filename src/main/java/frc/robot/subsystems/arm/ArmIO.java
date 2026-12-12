@@ -46,4 +46,8 @@ public interface ArmIO {
   public default void setPosition(Angle position) {}
 
   public default void setPivotSpeed(double speed) {}
+
+  public default void armBrakeMode() {}
+
+  public default void armCoastMode() {}
 }

@@ -60,7 +60,6 @@ public final class ArmConstants {
   public static final double GRABBER_LOWER_STATOR_CURRENT_LIMIT_AMPS = 25.0;
   public static final double GRABBER_LOWER_SUPPLY_CURRENT_LIMIT_AMPS = 25.0;
 
-
   public static final double GRABBER_GEAR_RATIO = 12 / 20;
   public static final double GRABBER_MOMENT_OF_INERTIA = 0.01; // kg*m^2
 

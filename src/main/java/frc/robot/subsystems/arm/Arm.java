@@ -94,6 +94,14 @@ public class Arm extends SubsystemBase {
     io.stopGrabber();
   }
 
+  public void robotEnabled() {
+    io.armBrakeMode();
+  }
+
+  public void robotDisabled() {
+    io.armCoastMode();
+  }
+
   public void stop() {
     targetPivotAngle = Optional.empty();
     io.stopArm();

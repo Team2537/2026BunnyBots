@@ -91,7 +91,9 @@ public class Robot extends LoggedRobot {
 
   /** This function is called once when the robot is disabled. */
   @Override
-  public void disabledInit() {}
+  public void disabledInit() {
+    robotContainer.robotDisabled();
+  }
 
   /** This function is called periodically when disabled. */
   @Override
@@ -101,6 +103,7 @@ public class Robot extends LoggedRobot {
   @Override
   public void autonomousInit() {
     autonomousCommand = robotContainer.getAutonomousCommand();
+    robotContainer.robotEnabled();
 
     // schedule the autonomous command (example)
     if (autonomousCommand != null) {
@@ -122,6 +125,7 @@ public class Robot extends LoggedRobot {
     if (autonomousCommand != null) {
       autonomousCommand.cancel();
     }
+    robotContainer.robotEnabled();
   }
 
   /** This function is called periodically during operator control. */

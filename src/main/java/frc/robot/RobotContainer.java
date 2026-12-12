@@ -47,6 +47,14 @@ public class RobotContainer {
   private final LoggedDashboardChooser<Command> autoChooser;
 
   /** The container for the robot. Contains subsystems, OI devices, and commands. */
+  public void robotEnabled() {
+    arm.robotEnabled();
+  }
+
+  public void robotDisabled() {
+    arm.robotDisabled();
+  }
+
   public RobotContainer() {
     switch (Constants.currentMode) {
       case REAL:

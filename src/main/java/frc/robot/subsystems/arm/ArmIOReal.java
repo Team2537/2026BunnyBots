@@ -24,7 +24,6 @@ import frc.robot.Robot;
 
 public class ArmIOReal implements ArmIO {
   private static final CANBus MECHANISM_CAN_BUS = new CANBus(Constants.MECHANISM_CAN_BUS);
-
   protected final TalonFX leftPivotMotor =
       new TalonFX(ArmConstants.LEFT_PIVOT_MOTOR_ID, MECHANISM_CAN_BUS);
   // protected final TalonFX rightPivotMotor = new TalonFX(ArmConstants.RIGHT_PIVOT_MOTOR_ID,
@@ -33,6 +32,8 @@ public class ArmIOReal implements ArmIO {
       new TalonFX(ArmConstants.TOP_GRABBER_MOTOR_ID, MECHANISM_CAN_BUS);
   protected final TalonFX rightGrabberMotor =
       new TalonFX(ArmConstants.BOTTOM_GRABBER_MOTOR_ID, MECHANISM_CAN_BUS);
+
+  private final TalonFXConfiguration leftPivotMotorConfiguration = new TalonFXConfiguration();
 
   private final MotionMagicVoltage leftPivotPositionRequest = new MotionMagicVoltage(0.0);
   // private final MotionMagicVoltage rightPivotPositionRequest = new MotionMagicVoltage(0.0);
@@ -218,7 +219,7 @@ public class ArmIOReal implements ArmIO {
   }
 
   private void configureLeftPivotMotor() {
-    TalonFXConfiguration config = new TalonFXConfiguration();
+    TalonFXConfiguration config = leftPivotMotorConfiguration;
 
     config.MotorOutput.NeutralMode = NeutralModeValue.Brake;
 
@@ -290,9 +291,20 @@ public class ArmIOReal implements ArmIO {
     config.CurrentLimits.StatorCurrentLimit = ArmConstants.GRABBER_STATOR_CURRENT_LIMIT_AMPS;
     config.CurrentLimits.StatorCurrentLimitEnable = true;
     config.CurrentLimits.SupplyCurrentLimit = ArmConstants.GRABBER_SUPPLY_CURRENT_LIMIT_AMPS;
-    config.CurrentLimits.SupplyCurrentLowerLimit = ArmConstants.GRABBER_LOWER_SUPPLY_CURRENT_LIMIT_AMPS;
+    config.CurrentLimits.SupplyCurrentLowerLimit =
+        ArmConstants.GRABBER_LOWER_SUPPLY_CURRENT_LIMIT_AMPS;
     config.CurrentLimits.SupplyCurrentLimitEnable = true;
 
     tryUntilOk(5, () -> rightGrabberMotor.getConfigurator().apply(config, 0.25));
+  }
+
+  public void armCoastMode() {
+    leftPivotMotorConfiguration.MotorOutput.NeutralMode = NeutralModeValue.Coast;
+    tryUntilOk(5, () -> leftPivotMotor.getConfigurator().apply(leftPivotMotorConfiguration, 0.25));
+  }
+
+  public void armBrakeMode() {
+    leftPivotMotorConfiguration.MotorOutput.NeutralMode = NeutralModeValue.Brake;
+    tryUntilOk(5, () -> leftPivotMotor.getConfigurator().apply(leftPivotMotorConfiguration, 0.25));
   }
 }
