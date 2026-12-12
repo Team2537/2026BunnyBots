@@ -48,6 +48,7 @@ public class RobotContainer {
   private final CommandXboxController controller = new CommandXboxController(0);
 
   private final LoggedDashboardChooser<Command> autoChooser;
+  private boolean slowMode = false;
 
   /** The container for the robot. Contains subsystems, OI devices, and commands. */
   public void robotEnabled() {
@@ -154,20 +155,20 @@ public class RobotContainer {
     drive.setDefaultCommand(
         DriveCommands.joystickDrive(
             drive,
-            () -> -controller.getLeftY(),
-            () -> -controller.getLeftX(),
-            () -> -controller.getRightX()));
+            () -> -controller.getLeftY() * (slowMode ? 0.5 : 1.0),
+            () -> -controller.getLeftX() * (slowMode ? 0.5 : 1.0),
+            () -> -controller.getRightX() * (slowMode ? 0.5 : 1.0)));
 
     // Lock to 0° when A button is held
-    controller
-        .a()
-        .whileTrue(
-            DriveCommands.joystickDriveAtAngle(
-                drive,
-                () -> -controller.getLeftY(),
-                () -> -controller.getLeftX(),
-                () -> Rotation2d.kZero));
-
+    // controller
+    //     .a()
+    //     .whileTrue(
+    //         DriveCommands.joystickDriveAtAngle(
+    //             drive,
+    //             () -> -controller.getLeftY(),
+    //             () -> -controller.getLeftX(),
+    //             () -> Rotation2d.kZero));
+    controller.a().onTrue(Commands.runOnce(() -> slowMode = !slowMode));
     // Switch to X pattern when X button is pressed
     controller.x().onTrue(Commands.runOnce(drive::stopWithX, drive));
 
@@ -202,6 +203,7 @@ public class RobotContainer {
     controller.y().onTrue(armCommands.moveAndRunCommand(ArmConstants.OVEN_ANGLE));
     controller.leftBumper().whileTrue(armCommands.grabGamePieceCommand());
     controller.rightBumper().whileTrue(armCommands.releaseGamePieceCommand());
+
     // have toggable manual vs sequenced command controls.
     // have one button to intake, one button to release, hold should be default command
   }
