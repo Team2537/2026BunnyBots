@@ -68,7 +68,7 @@ public final class ArmConstants {
 
   // Goal angles
   public static final DashboardAngle L1_ANGLE =
-      new DashboardAngle("Arm/GoalAngles/L1_ANGLE", Degrees.of(-10.0));
+      new DashboardAngle("Arm/GoalAngles/L1_ANGLE", Degrees.of(2));
   public static final DashboardAngle L2_ANGLE =
       new DashboardAngle("Arm/GoalAngles/L2_ANGLE", Degrees.of(25.0));
   public static final DashboardAngle L3_ANGLE =
