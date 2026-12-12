@@ -29,9 +29,9 @@ public class ArmIOReal implements ArmIO {
   // protected final TalonFX rightPivotMotor = new TalonFX(ArmConstants.RIGHT_PIVOT_MOTOR_ID,
   // MECHANISM_CAN_BUS);
   protected final TalonFX leftGrabberMotor =
-      new TalonFX(ArmConstants.LEFT_GRABBER_MOTOR_ID, MECHANISM_CAN_BUS);
+      new TalonFX(ArmConstants.TOP_GRABBER_MOTOR_ID, MECHANISM_CAN_BUS);
   protected final TalonFX rightGrabberMotor =
-      new TalonFX(ArmConstants.RIGHT_GRABBER_MOTOR_ID, MECHANISM_CAN_BUS);
+      new TalonFX(ArmConstants.BOTTOM_GRABBER_MOTOR_ID, MECHANISM_CAN_BUS);
 
   private final MotionMagicVoltage leftPivotPositionRequest = new MotionMagicVoltage(0.0);
   // private final MotionMagicVoltage rightPivotPositionRequest = new MotionMagicVoltage(0.0);
@@ -260,7 +260,7 @@ public class ArmIOReal implements ArmIO {
     config.MotorOutput.NeutralMode = NeutralModeValue.Brake;
 
     config.MotorOutput.Inverted =
-        ArmConstants.LEFT_GRABBER_MOTOR_INVERTED
+        ArmConstants.TOP_GRABBER_MOTOR_INVERTED
             ? InvertedValue.Clockwise_Positive
             : InvertedValue.CounterClockwise_Positive;
 
@@ -280,7 +280,7 @@ public class ArmIOReal implements ArmIO {
     config.MotorOutput.NeutralMode = NeutralModeValue.Brake;
 
     config.MotorOutput.Inverted =
-        ArmConstants.RIGHT_GRABBER_MOTOR_INVERTED
+        ArmConstants.BOTTOM_GRABBER_MOTOR_INVERTED
             ? InvertedValue.Clockwise_Positive
             : InvertedValue.CounterClockwise_Positive;
 
@@ -291,6 +291,6 @@ public class ArmIOReal implements ArmIO {
     config.CurrentLimits.SupplyCurrentLimit = ArmConstants.GRABBER_SUPPLY_CURRENT_LIMIT_AMPS;
     config.CurrentLimits.SupplyCurrentLimitEnable = true;
 
-    tryUntilOk(5, () -> leftGrabberMotor.getConfigurator().apply(config, 0.25));
+    tryUntilOk(5, () -> rightGrabberMotor.getConfigurator().apply(config, 0.25));
   }
 }

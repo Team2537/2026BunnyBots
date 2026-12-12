@@ -40,7 +40,6 @@ import org.littletonrobotics.junction.networktables.LoggedDashboardChooser;
 public class RobotContainer {
   private final Drive drive;
   private final Arm arm;
-
   private final ArmCommands armCommands;
 
   private final CommandXboxController controller = new CommandXboxController(0);
